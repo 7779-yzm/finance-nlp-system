@@ -1,0 +1,294 @@
+{
+  "val_size": 5892,
+  "target_error": 0.02,
+  "max_review": 0.45,
+  "selected": {
+    "line_confidence": 0.6,
+    "risk_confidence": 0.93,
+    "auto_rate": 0.564,
+    "review_rate": 0.436,
+    "auto_error_rate": 0.0349
+  },
+  "curve": [
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.3,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.33,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.36,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.39,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.42,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.45,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.48,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.51,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.54,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.57,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.6,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.63,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.66,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.69,
+      "auto_rate": 0.9513,
+      "review_rate": 0.0487,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.72,
+      "auto_rate": 0.9511,
+      "review_rate": 0.0489,
+      "auto_error_rate": 0.1674
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.75,
+      "auto_rate": 0.9421,
+      "review_rate": 0.0579,
+      "auto_error_rate": 0.169
+    },
+    {
+      "line_confidence": 0.3,
+      "risk_confidence": 0.78,
+      "auto_rate": 0.9418,
+      "review_rate": 0.0582,
+      "auto_error_rate": 0.169
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.3,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.33,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.36,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.39,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.42,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.45,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.48,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.51,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.54,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.57,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.6,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.63,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.66,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.69,
+      "auto_rate": 0.9347,
+      "review_rate": 0.0653,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.72,
+      "auto_rate": 0.9345,
+      "review_rate": 0.0655,
+      "auto_error_rate": 0.1582
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.75,
+      "auto_rate": 0.9255,
+      "review_rate": 0.0745,
+      "auto_error_rate": 0.1597
+    },
+    {
+      "line_confidence": 0.33,
+      "risk_confidence": 0.78,
+      "auto_rate": 0.9253,
+      "review_rate": 0.0747,
+      "auto_error_rate": 0.1598
+    },
+    {
+      "line_confidence": 0.36,
+      "risk_confidence": 0.3,
+      "auto_rate": 0.9179,
+      "review_rate": 0.0821,
+      "auto_error_rate": 0.1492
+    },
+    {
+      "line_confidence": 0.36,
+      "risk_confidence": 0.33,
+      "auto_rate": 0.9179,
+      "review_rate": 0.0821,
+      "auto_error_rate": 0.1492
+    },
+    {
+      "line_confidence": 0.36,
+      "risk_confidence": 0.36,
+      "auto_rate": 0.9179,
+      "review_rate": 0.0821,
+      "auto_error_rate": 0.1492
+    },
+    {
+      "line_confidence": 0.36,
+      "risk_confidence": 0.39,
+      "auto_rate": 0.9179,
+      "review_rate": 0.0821,
+      "auto_error_rate": 0.1492
+    },
+    {
+      "line_confidence": 0.36,
+      "risk_confidence": 0.42,
+      "auto_rate": 0.9179,
+      "review_rate": 0.0821,
+      "auto_error_rate": 0.1492
+    },
+    {
+      "line_confidence": 0.36,
+      "risk_confidence": 0.45,
+      "auto_rate": 0.9179,
+      "review_rate": 0.0821,
+      "auto_error_rate": 0.1492
+    }
+  ]
+}

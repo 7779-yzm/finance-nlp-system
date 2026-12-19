@@ -1,0 +1,906 @@
+{
+  "trained_at": "2026-12-19T13:00:00",
+  "model": {
+    "name": "tfidf_dual_head_lr",
+    "train_size": 114846,
+    "line_full_features": 3531,
+    "line_compact_features": 3488,
+    "risk_features": 140,
+    "C": 2.0,
+    "risk_class_weight": {
+      "0": 1.0,
+      "1": 1.2,
+      "2": 2.0
+    }
+  },
+  "full": {
+    "val": {
+      "line": {
+        "macro_f1": 0.8066,
+        "accuracy": 0.8783,
+        "per_class": {
+          "credit_card": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 742
+          },
+          "loan": {
+            "precision": 0.9896,
+            "recall": 0.6295,
+            "f1": 0.7695,
+            "support": 753
+          },
+          "consumer_finance": {
+            "precision": 0.7567,
+            "recall": 0.9974,
+            "f1": 0.8605,
+            "support": 764
+          },
+          "payment": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "support": 750
+          },
+          "wealth": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 633
+          },
+          "insurance": {
+            "precision": 0.9974,
+            "recall": 1.0,
+            "f1": 0.9987,
+            "support": 757
+          },
+          "deposit": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 740
+          },
+          "credit_report": {
+            "precision": 1.0,
+            "recall": 0.0333,
+            "f1": 0.0644,
+            "support": 451
+          },
+          "other": {
+            "precision": 0.4895,
+            "recall": 1.0,
+            "f1": 0.6572,
+            "support": 302
+          }
+        },
+        "confusion_matrix": [
+          [
+            742,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            474,
+            90,
+            0,
+            0,
+            2,
+            0,
+            0,
+            187
+          ],
+          [
+            0,
+            2,
+            762,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            750,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            633,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            757,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            740,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            155,
+            150,
+            0,
+            0,
+            0,
+            15,
+            128
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            302
+          ]
+        ],
+        "labels": [
+          "credit_card",
+          "loan",
+          "consumer_finance",
+          "payment",
+          "wealth",
+          "insurance",
+          "deposit",
+          "credit_report",
+          "other"
+        ]
+      },
+      "risk": {
+        "macro_f1": 0.9163,
+        "accuracy": 0.9189,
+        "per_class": {
+          "0": {
+            "precision": 0.9011,
+            "recall": 1.0,
+            "f1": 0.948,
+            "support": 4356
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.6681,
+            "f1": 0.801,
+            "support": 1440
+          },
+          "2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 96
+          }
+        },
+        "confusion_matrix": [
+          [
+            4356,
+            0,
+            0
+          ],
+          [
+            478,
+            962,
+            0
+          ],
+          [
+            0,
+            0,
+            96
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    "test": {
+      "line": {
+        "macro_f1": 0.8391,
+        "accuracy": 0.8716,
+        "per_class": {
+          "credit_card": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 767
+          },
+          "loan": {
+            "precision": 0.9326,
+            "recall": 0.6662,
+            "f1": 0.7772,
+            "support": 665
+          },
+          "consumer_finance": {
+            "precision": 0.8597,
+            "recall": 1.0,
+            "f1": 0.9245,
+            "support": 778
+          },
+          "payment": {
+            "precision": 0.8511,
+            "recall": 1.0,
+            "f1": 0.9195,
+            "support": 760
+          },
+          "wealth": {
+            "precision": 1.0,
+            "recall": 0.9969,
+            "f1": 0.9984,
+            "support": 641
+          },
+          "insurance": {
+            "precision": 1.0,
+            "recall": 0.9985,
+            "f1": 0.9993,
+            "support": 671
+          },
+          "deposit": {
+            "precision": 0.9958,
+            "recall": 1.0,
+            "f1": 0.9979,
+            "support": 474
+          },
+          "credit_report": {
+            "precision": 0.4245,
+            "recall": 0.1907,
+            "f1": 0.2632,
+            "support": 472
+          },
+          "other": {
+            "precision": 0.5952,
+            "recall": 0.7717,
+            "f1": 0.6721,
+            "support": 644
+          }
+        },
+        "confusion_matrix": [
+          [
+            767,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            443,
+            1,
+            0,
+            0,
+            0,
+            2,
+            7,
+            212
+          ],
+          [
+            0,
+            0,
+            778,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            760,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            639,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            670,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            474,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            124,
+            133,
+            0,
+            0,
+            0,
+            90,
+            125
+          ],
+          [
+            0,
+            32,
+            0,
+            0,
+            0,
+            0,
+            0,
+            115,
+            497
+          ]
+        ],
+        "labels": [
+          "credit_card",
+          "loan",
+          "consumer_finance",
+          "payment",
+          "wealth",
+          "insurance",
+          "deposit",
+          "credit_report",
+          "other"
+        ]
+      },
+      "risk": {
+        "macro_f1": 0.8524,
+        "accuracy": 0.8697,
+        "per_class": {
+          "0": {
+            "precision": 0.85,
+            "recall": 1.0,
+            "f1": 0.9189,
+            "support": 4336
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.4688,
+            "f1": 0.6383,
+            "support": 1440
+          },
+          "2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 96
+          }
+        },
+        "confusion_matrix": [
+          [
+            4336,
+            0,
+            0
+          ],
+          [
+            765,
+            675,
+            0
+          ],
+          [
+            0,
+            0,
+            96
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    }
+  },
+  "compact": {
+    "val": {
+      "line": {
+        "macro_f1": 0.8139,
+        "accuracy": 0.882,
+        "per_class": {
+          "credit_card": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 742
+          },
+          "loan": {
+            "precision": 0.9879,
+            "recall": 0.6481,
+            "f1": 0.7827,
+            "support": 753
+          },
+          "consumer_finance": {
+            "precision": 0.7677,
+            "recall": 0.9948,
+            "f1": 0.8666,
+            "support": 764
+          },
+          "payment": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "support": 750
+          },
+          "wealth": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 633
+          },
+          "insurance": {
+            "precision": 0.9974,
+            "recall": 1.0,
+            "f1": 0.9987,
+            "support": 757
+          },
+          "deposit": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 740
+          },
+          "credit_report": {
+            "precision": 1.0,
+            "recall": 0.0554,
+            "f1": 0.105,
+            "support": 451
+          },
+          "other": {
+            "precision": 0.4959,
+            "recall": 1.0,
+            "f1": 0.663,
+            "support": 302
+          }
+        },
+        "confusion_matrix": [
+          [
+            742,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            488,
+            84,
+            0,
+            0,
+            2,
+            0,
+            0,
+            179
+          ],
+          [
+            0,
+            4,
+            760,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            750,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            633,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            757,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            740,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            146,
+            150,
+            0,
+            0,
+            0,
+            25,
+            128
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            302
+          ]
+        ],
+        "labels": [
+          "credit_card",
+          "loan",
+          "consumer_finance",
+          "payment",
+          "wealth",
+          "insurance",
+          "deposit",
+          "credit_report",
+          "other"
+        ]
+      },
+      "risk": {
+        "macro_f1": 0.9163,
+        "accuracy": 0.9189,
+        "per_class": {
+          "0": {
+            "precision": 0.9011,
+            "recall": 1.0,
+            "f1": 0.948,
+            "support": 4356
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.6681,
+            "f1": 0.801,
+            "support": 1440
+          },
+          "2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 96
+          }
+        },
+        "confusion_matrix": [
+          [
+            4356,
+            0,
+            0
+          ],
+          [
+            478,
+            962,
+            0
+          ],
+          [
+            0,
+            0,
+            96
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    "test": {
+      "line": {
+        "macro_f1": 0.8368,
+        "accuracy": 0.8651,
+        "per_class": {
+          "credit_card": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 767
+          },
+          "loan": {
+            "precision": 0.8598,
+            "recall": 0.618,
+            "f1": 0.7192,
+            "support": 665
+          },
+          "consumer_finance": {
+            "precision": 0.8801,
+            "recall": 1.0,
+            "f1": 0.9362,
+            "support": 778
+          },
+          "payment": {
+            "precision": 0.8444,
+            "recall": 1.0,
+            "f1": 0.9157,
+            "support": 760
+          },
+          "wealth": {
+            "precision": 1.0,
+            "recall": 0.9984,
+            "f1": 0.9992,
+            "support": 641
+          },
+          "insurance": {
+            "precision": 1.0,
+            "recall": 0.9985,
+            "f1": 0.9993,
+            "support": 671
+          },
+          "deposit": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 474
+          },
+          "credit_report": {
+            "precision": 0.4916,
+            "recall": 0.2479,
+            "f1": 0.3296,
+            "support": 472
+          },
+          "other": {
+            "precision": 0.5639,
+            "recall": 0.7189,
+            "f1": 0.6321,
+            "support": 644
+          }
+        },
+        "confusion_matrix": [
+          [
+            767,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            411,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            247
+          ],
+          [
+            0,
+            0,
+            778,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            760,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            640,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            670,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            474,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            105,
+            140,
+            0,
+            0,
+            0,
+            117,
+            110
+          ],
+          [
+            0,
+            67,
+            0,
+            0,
+            0,
+            0,
+            0,
+            114,
+            463
+          ]
+        ],
+        "labels": [
+          "credit_card",
+          "loan",
+          "consumer_finance",
+          "payment",
+          "wealth",
+          "insurance",
+          "deposit",
+          "credit_report",
+          "other"
+        ]
+      },
+      "risk": {
+        "macro_f1": 0.8524,
+        "accuracy": 0.8697,
+        "per_class": {
+          "0": {
+            "precision": 0.85,
+            "recall": 1.0,
+            "f1": 0.9189,
+            "support": 4336
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.4688,
+            "f1": 0.6383,
+            "support": 1440
+          },
+          "2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 96
+          }
+        },
+        "confusion_matrix": [
+          [
+            4336,
+            0,
+            0
+          ],
+          [
+            765,
+            675,
+            0
+          ],
+          [
+            0,
+            0,
+            96
+          ]
+        ],
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    }
+  },
+  "compact_drop": {
+    "line_macro_f1": 0.0023,
+    "risk_macro_f1": 0.0
+  },
+  "latency_ms_single": 0.26,
+  "train_seconds": 64.8
+}

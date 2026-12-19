@@ -1,0 +1,23 @@
+{
+  "input": 278,
+  "non_finance_dropped": 205,
+  "short_dropped": 0,
+  "dedup_dropped": 0,
+  "output": 73,
+  "line_distribution": {
+    "其他综合服务": 23,
+    "个人贷款": 3,
+    "支付结算": 25,
+    "信用卡": 6,
+    "消费金融": 7,
+    "征信与信息安全": 2,
+    "保险": 6,
+    "存款与账户": 1
+  },
+  "risk_distribution": {
+    "重大": 29,
+    "一般": 28,
+    "较高": 16
+  },
+  "avg_text_len": 151.5
+}

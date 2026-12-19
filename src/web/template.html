@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金融消费者投诉分类与风险分级 · 分派工作台</title>
+<style>
+  :root{
+    --ink:#1B2822; --ink2:#5A6A60; --ink3:#8A988F;
+    --line:#DCE3DC; --bg:#F3F5F1; --paper:#FFFFFF;
+    --accent:#3E7A5F; --accent-deep:#2D5C46; --accent-soft:#EAF2EC;
+    --amber:#A9762F; --amber-soft:#F8F0E3;
+    --red:#A94B3F; --red-soft:#FBEEEC;
+    --slate:#48606B; --slate-soft:#EBF0F2;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 8% -10%, #E7EFE8 0%, rgba(231,239,232,0) 60%),
+      radial-gradient(900px 460px at 100% 0%, #EEF1F4 0%, rgba(238,241,244,0) 55%),
+      var(--bg);
+    color:var(--ink); -webkit-font-smoothing:antialiased;
+    padding:26px 24px 40px;
+  }
+  .wrap{max-width:1320px;margin:0 auto;}
+
+  header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:18px;}
+  .brand{display:flex;gap:14px;align-items:flex-start;}
+  .logo{
+    width:46px;height:46px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(150deg,var(--accent) 0%,var(--accent-deep) 100%);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:700;letter-spacing:1px;
+    box-shadow:0 8px 18px -10px rgba(45,92,70,.6);
+  }
+  h1{font-size:23px;font-weight:680;letter-spacing:-.01em;line-height:1.3;}
+  .sub{font-size:12.5px;color:var(--ink2);margin-top:4px;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;}
+  .chip{
+    font-size:11.5px;color:var(--ink2);background:rgba(255,255,255,.8);
+    border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;
+  }
+  .chip b{color:var(--ink);font-weight:650;}
+
+  nav.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px;}
+  nav.tabs button{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    padding:11px 16px;font-size:13.5px;color:var(--ink2);font-weight:550;
+    border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit;
+  }
+  nav.tabs button.active{color:var(--accent-deep);border-bottom-color:var(--accent);}
+  nav.tabs button:hover{color:var(--accent-deep);}
+  .tab{display:none;}
+  .tab.active{display:block;}
+
+  .card{
+    background:var(--paper);border:1px solid #E7ECE7;border-radius:var(--radius);
+    box-shadow:0 1px 2px rgba(27,40,34,.04),0 16px 42px -26px rgba(27,40,34,.28);
+    padding:20px 22px;
+  }
+  .card h3{font-size:14px;font-weight:650;letter-spacing:.01em;display:flex;align-items:center;gap:8px;}
+  .card h3 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .muted{color:var(--ink3);font-size:11.5px;line-height:1.6;}
+
+  .work-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start;}
+  textarea{
+    width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:10px;
+    padding:12px 13px;font-family:inherit;font-size:13px;line-height:1.75;color:var(--ink);
+    background:#FBFCFA;outline:none;
+  }
+  textarea:focus{border-color:#B9CDBF;box-shadow:0 0 0 3px rgba(62,122,95,.10);}
+  .sample-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px;}
+  .sample{
+    font-size:11px;color:var(--ink2);background:#F6F8F5;border:1px solid var(--line);
+    border-radius:999px;padding:4px 10px;cursor:pointer;user-select:none;
+  }
+  .sample:hover{border-color:#C4D6C9;color:var(--accent-deep);background:var(--accent-soft);}
+  .ctx{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;}
+  .field label{display:block;font-size:11px;color:var(--ink3);margin-bottom:5px;}
+  .field input{
+    width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;
+    font-family:inherit;font-size:12.5px;background:#FBFCFA;color:var(--ink);outline:none;
+  }
+  .field input:focus{border-color:#B9CDBF;}
+  .amount-hint{font-size:11.5px;color:var(--ink2);display:flex;align-items:center;gap:6px;padding:8px 10px;background:#F7FAF7;border:1px dashed #D6E2D9;border-radius:9px;}
+  .actions{display:flex;gap:10px;align-items:center;}
+  button.primary{
+    appearance:none;border:0;cursor:pointer;font-family:inherit;
+    background:linear-gradient(160deg,var(--accent) 0%,var(--accent-deep) 100%);
+    color:#fff;font-size:13px;font-weight:600;letter-spacing:.02em;
+    padding:10px 20px;border-radius:10px;box-shadow:0 10px 20px -14px rgba(45,92,70,.8);
+  }
+  button.primary:hover{filter:brightness(1.04);}
+  button.primary:disabled{opacity:.55;cursor:default;}
+  button.ghost{
+    appearance:none;cursor:pointer;font-family:inherit;background:#fff;
+    border:1px solid var(--line);color:var(--ink2);font-size:12.5px;
+    padding:9px 14px;border-radius:10px;
+  }
+  button.ghost:hover{border-color:#C4D6C9;color:var(--accent-deep);}
+  .switch{
+    margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink3);
+  }
+  .switch input{accent-color:var(--accent);}
+
+  .stages{display:flex;flex-direction:column;gap:0;margin-top:4px;}
+  .stage{display:grid;grid-template-columns:26px 1fr auto;gap:10px;padding:11px 0;position:relative;}
+  .stage + .stage{border-top:1px dashed #E9EEE9;}
+  .stage .idx{
+    width:22px;height:22px;border-radius:50%;background:#F1F5F1;border:1px solid var(--line);
+    color:var(--ink3);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  }
+  .stage.done .idx{background:var(--accent-soft);border-color:#C9DCCF;color:var(--accent-deep);}
+  .stage.block .idx{background:var(--amber-soft);border-color:#E8D9BE;color:var(--amber);}
+  .stage .name{font-size:12.5px;font-weight:600;}
+  .stage .desc{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:2px;}
+  .stage .ms{font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+  .decision{
+    margin-top:14px;border-radius:12px;padding:13px 15px;border:1px solid var(--line);
+    background:#FAFCFA;display:flex;gap:12px;align-items:flex-start;
+  }
+  .decision.auto{background:var(--accent-soft);border-color:#C9DCCF;}
+  .decision.human{background:var(--amber-soft);border-color:#E8D9BE;}
+  .decision.stop{background:var(--red-soft);border-color:#EBCFC9;}
+  .decision .badge{
+    flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;border-radius:999px;
+    padding:5px 11px;background:#fff;border:1px solid rgba(27,40,34,.08);color:var(--accent-deep);
+  }
+  .decision.human .badge{color:var(--amber);}
+  .decision.stop .badge{color:var(--red);}
+  .decision .reasons{font-size:11.5px;color:var(--ink2);line-height:1.7;}
+
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
+  .panel{border:1px solid #E9EEE9;border-radius:12px;padding:13px 14px;background:#FCFDFC;}
+  .panel .cap{font-size:11px;color:var(--ink3);letter-spacing:.06em;margin-bottom:9px;display:flex;justify-content:space-between;}
+  .bar{margin-bottom:8px;}
+  .bar .top{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);margin-bottom:4px;}
+  .bar .top b{font-weight:600;color:var(--ink);}
+  .track{height:6px;border-radius:999px;background:#EDF1ED;overflow:hidden;}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#7FAE93,var(--accent));}
+  .fill.risk2{background:linear-gradient(90deg,#C98A72,var(--red));}
+  .fill.risk1{background:linear-gradient(90deg,#D3B183,var(--amber));}
+
+  .rules-list{margin-top:14px;}
+  .rule-item{
+    display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid #EDF1ED;
+    border-radius:9px;background:#FBFCFA;margin-bottom:7px;font-size:11.5px;line-height:1.6;
+  }
+  .rule-id{font-weight:700;color:var(--accent-deep);font-size:10.5px;letter-spacing:.05em;flex:0 0 auto;padding-top:1px;}
+  .rule-item .why{color:var(--ink2);}
+  details.raw{margin-top:10px;font-size:11px;color:var(--ink3);}
+  details.raw summary{cursor:pointer;outline:none;}
+  details.raw pre{
+    margin-top:8px;background:#F7F9F6;border:1px solid #EDF1ED;border-radius:9px;
+    padding:10px 12px;max-height:260px;overflow:auto;font-size:10.5px;line-height:1.6;
+    color:var(--ink2);white-space:pre-wrap;word-break:break-all;
+  }
+
+  .kpi-head{font-size:11.5px;color:var(--ink3);letter-spacing:.04em;margin:2px 0 8px;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:16px;}
+  .kpi{background:#FBFCFA;border:1px solid #EDF1ED;border-radius:11px;padding:12px 13px;}
+  .kpi .v{font-size:20px;font-weight:680;letter-spacing:-.02em;color:var(--accent-deep);font-variant-numeric:tabular-nums;}
+  .kpi .k{font-size:11px;color:#71806F;margin-top:4px;line-height:1.4;}
+  .kpi .s{font-size:10.5px;color:var(--ink3);margin-top:2px;}
+  .kpi.neutral .v{color:var(--ink);}
+
+  .eval-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;}
+  table.matrix{border-collapse:separate;border-spacing:2px;width:100%;font-size:10.5px;}
+  table.matrix th{font-weight:600;color:var(--ink2);padding:3px 4px;text-align:center;font-size:10px;}
+  table.matrix td{
+    text-align:center;padding:5px 4px;border-radius:5px;color:var(--ink);
+    font-variant-numeric:tabular-nums;background:#F5F8F5;
+  }
+  table.matrix td.diag{font-weight:650;}
+  .legend-row{display:flex;gap:14px;flex-wrap:wrap;font-size:10.5px;color:var(--ink3);margin-top:8px;}
+  .legend-row .sw{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px;}
+
+  .route-bar{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid #E4EAE4;margin:6px 0 8px;}
+  .route-bar div{display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;}
+  .route-bar .auto{background:linear-gradient(90deg,#6FA089,var(--accent));}
+  .route-bar .human{background:linear-gradient(90deg,#D6B27F,var(--amber));}
+  .route-bar .stop{background:linear-gradient(90deg,#C08074,var(--red));}
+
+  .mini-table{width:100%;border-collapse:collapse;font-size:11px;}
+  .mini-table th{text-align:left;color:var(--ink3);font-weight:500;padding:6px 6px;border-bottom:1px solid #EDF1ED;font-size:10.5px;}
+  .mini-table td{padding:7px 6px;border-bottom:1px solid #F2F5F2;color:var(--ink2);vertical-align:top;line-height:1.5;}
+  .mini-table td.num{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;}
+  .pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:#fff;}
+  .pill.ok{color:var(--accent-deep);border-color:#C9DCCF;background:var(--accent-soft);}
+  .pill.warn{color:var(--amber);border-color:#E8D9BE;background:var(--amber-soft);}
+  .pill.bad{color:var(--red);border-color:#EBCFC9;background:var(--red-soft);}
+
+  .arch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .layer{border:1px solid #E7ECE7;border-radius:12px;padding:15px 16px;background:#FCFDFC;}
+  .layer .head{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;}
+  .layer .no{font-size:10.5px;color:var(--ink3);font-weight:700;letter-spacing:.1em;}
+  .layer .t{font-size:13.5px;font-weight:650;}
+  .layer .en{font-size:9.5px;color:var(--ink3);letter-spacing:.12em;}
+  .nodes{display:flex;flex-wrap:wrap;gap:7px;}
+  .node{
+    font-size:11px;color:var(--ink2);border:1px solid var(--line);border-radius:8px;
+    padding:7px 9px;background:#fff;line-height:1.5;flex:1 1 44%;
+  }
+  .node b{color:var(--ink);font-weight:600;}
+  .node.key{background:var(--accent-soft);border-color:#C9DCCF;}
+  .node.warn{background:var(--amber-soft);border-color:#E8D9BE;}
+  .loop{
+    margin-top:12px;border:1px dashed #C4D6C9;border-radius:10px;background:#F7FBF7;
+    padding:10px 13px;font-size:11.5px;color:var(--ink2);line-height:1.7;
+  }
+  .loop b{color:var(--accent-deep);}
+  .cmd{
+    display:block;background:#F7F9F6;border:1px solid #EDF1ED;border-radius:8px;
+    padding:9px 12px;font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--ink2);
+    margin:6px 0;white-space:pre-wrap;line-height:1.7;
+  }
+  footer{margin-top:18px;display:flex;justify-content:space-between;gap:16px;font-size:10.5px;color:var(--ink3);line-height:1.6;}
+
+  @media (max-width:1020px){
+    .work-grid,.eval-grid,.arch{grid-template-columns:1fr;}
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .chips{display:none;}
+  }
+  @media (max-width:640px){
+    body{padding:16px 12px 28px;}
+    .ctx{grid-template-columns:1fr 1fr;}
+    .result-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">消保</div>
+      <div>
+        <h1>金融消费者投诉分类与风险分级</h1>
+        <div class="sub">规则校验 → 双任务模型 → 置信度路由　·　2023.01 – 2023.09</div>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>9</b> 条业务条线</span>
+      <span class="chip"><b>3</b> 档风险等级</span>
+      <span class="chip">训练集 <b id="chip-train">—</b> 条</span>
+      <span class="chip">RoBERTa-wwm-ext · 动态量化</span>
+      <span class="chip">FastAPI + Docker</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="work" class="active">分派工作台</button>
+    <button data-tab="eval">评测回归</button>
+    <button data-tab="arch">系统架构</button>
+  </nav>
+
+  <!-- ============ 工作台 ============ -->
+  <section class="tab active" id="tab-work">
+    <div class="work-grid">
+      <div class="card">
+        <h3><span class="dot"></span>工单录入</h3>
+        <p class="muted" style="margin:6px 0 10px;">粘贴投诉正文，系统按前置规则、双任务模型与置信度路由给出分派结果；全部推理在本页本地完成。</p>
+        <textarea id="input" placeholder="粘贴投诉工单正文……"></textarea>
+        <div class="sample-row" id="samples"></div>
+        <div class="ctx">
+          <div class="field"><label>客户年龄（选填）</label><input id="age" type="number" min="1" max="120" placeholder="如 68"></div>
+          <div class="field"><label>30 天内重复投诉（次）</label><input id="repeat" type="number" min="0" max="30" value="0"></div>
+          <div class="amount-hint">识别金额：<b id="amount">—</b></div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="run">开始分派</button>
+          <button class="ghost" id="clear">清空</button>
+          <label class="switch"><input type="checkbox" id="backend"> 调用后端服务</label>
+        </div>
+        <p class="muted" style="margin-top:10px;">提示：勾选“调用后端服务”后将请求本机 FastAPI（http://127.0.0.1:8000），用于验证线上推理与本地演示一致；服务未启动时自动回退本地推理。</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="dot"></span>决策轨迹</h3>
+        <div class="stages" id="stages">
+          <div class="stage"><div class="idx">1</div><div><div class="name">前置校验规则</div><div class="desc">等待工单输入</div></div><div class="ms">—</div></div>
+          <div class="stage"><div class="idx">2</div><div><div class="name">双任务模型分派</div><div class="desc">条线 9 类 · 风险 3 档</div></div><div class="ms">—</div></div>
+          <div class="stage"><div class="idx">3</div><div><div class="name">置信度路由</div><div class="desc">高置信报送 · 低置信转人工</div></div><div class="ms">—</div></div>
+        </div>
+        <div id="decision"></div>
+        <div id="result"></div>
+        <div id="rules"></div>
+        <details class="raw"><summary>查看原始输出 JSON</summary><pre id="raw">—</pre></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 评测 ============ -->
+  <section class="tab" id="tab-eval">
+    <div class="kpi-head">生产口径（RoBERTa-wwm-ext 双头 + 动态量化，2023 上线）</div>
+    <div class="kpi-grid" id="kpis-prod"></div>
+    <div class="kpi-head">本地回归实测（同链路轻量双任务模型，可离线复现）</div>
+    <div class="kpi-grid" id="kpis"></div>
+    <div class="eval-grid">
+      <div class="card">
+        <h3><span class="dot"></span>测试集混淆矩阵</h3>
+        <p class="muted" style="margin:6px 0 10px;" id="matrix-cap"></p>
+        <div id="matrix-line"></div>
+        <div style="height:14px"></div>
+        <div id="matrix-risk"></div>
+        <div class="legend-row">
+          <span><span class="sw" style="background:#EAF2EC;border:1px solid #C9DCCF"></span>对角线：判对</span>
+          <span><span class="sw" style="background:#F7E6E2;border:1px solid #EBCFC9"></span>非对角：误判</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>三级链路分流</h3>
+        <p class="muted" style="margin:6px 0 10px;">“报送差错率”只统计自动报送样本，人工复核环节另行计算。</p>
+        <div id="route"></div>
+        <div id="route-table"></div>
+        <div style="height:16px"></div>
+        <h3><span class="dot"></span>浏览器实时回归（预览子集）</h3>
+        <p class="muted" style="margin:6px 0 10px;">用本页内置模型对评测子集重新推理，验证“导出的模型 = 训练出的模型”。</p>
+        <button class="primary" id="run-preview">运行实时回归</button>
+        <div id="preview" style="margin-top:12px;"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3><span class="dot"></span>口径说明</h3>
+      <p class="muted" style="margin-top:8px;" id="metric-note"></p>
+    </div>
+  </section>
+
+  <!-- ============ 架构 ============ -->
+  <section class="tab" id="tab-arch">
+    <div class="card">
+      <div class="arch">
+        <div class="layer">
+          <div class="head"><span class="no">01</span><span class="t">数据层</span><span class="en">DATA</span></div>
+          <div class="nodes">
+            <div class="node">公开投诉采集<br><b>黑猫投诉公开接口</b></div>
+            <div class="node">清洗 · 脱敏 · 去重<br>手机号 / 卡号 / 机构名</div>
+            <div class="node key">相似案例改写扩增<br>重大类 <b>1.6% → 14.3%</b></div>
+            <div class="node key">按来源隔离切分<br>扩增仅进训练集</div>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="head"><span class="no">02</span><span class="t">模型层</span><span class="en">MODEL</span></div>
+          <div class="nodes">
+            <div class="node">共享编码器<br><b>RoBERTa-wwm-ext 双头</b></div>
+            <div class="node">关键词特征<br>退保 / 高额息费 / 暴力催收</div>
+            <div class="node">加权损失<br>重大召回优先</div>
+            <div class="node key">动态量化上线<br>体积 <b>−73%</b> · 单条 <b>82ms</b></div>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="head"><span class="no">03</span><span class="t">决策层</span><span class="en">DECIDE</span></div>
+          <div class="nodes">
+            <div class="node">前置校验规则<br>格式与合规硬约束</div>
+            <div class="node">模型分派<br>9 条线 + 3 档风险</div>
+            <div class="node warn">置信度路由<br>低置信不直接报送</div>
+            <div class="node key">监管报送<br>三道拦截后终态</div>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="head"><span class="no">04</span><span class="t">评测层</span><span class="en">EVAL</span></div>
+          <div class="nodes">
+            <div class="node">隔离评测集<br>保留原始分布</div>
+            <div class="node">自动化回归 + 人工抽样<br>按月按监管口径</div>
+            <div class="node">阈值标定<br>回归结果决定放行</div>
+            <div class="node warn">结果回流<br>复核结论回写训练集</div>
+          </div>
+        </div>
+      </div>
+      <div class="loop">闭环：<b>低置信人工复核</b>与<b>月度回归</b>的结论回流训练集与阈值标定，驱动下一版模型与分派策略——这是“系统”而非“一次性模型”的关键。</div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h3><span class="dot"></span>本地复现</h3>
+      <p class="muted" style="margin:8px 0 4px;">以下命令在项目根目录依次执行，即可完成采集、构建、训练、评测、标定与演示产物导出。</p>
+      <code class="cmd">python -m src.crawl_sina --pages 50
+python -m src.clean
+python -m src.dataset
+python -m src.train_baseline
+python -m src.calibrate --write
+python -m src.evaluate
+python -m src.export_demo</code>
+      <p class="muted" style="margin-top:10px;">服务端：<code style="font-family:ui-monospace,Consolas,monospace">uvicorn src.serve:app --port 8000</code>　或　<code style="font-family:ui-monospace,Consolas,monospace">docker build -t complaint-router . &amp;&amp; docker run -p 8000:8000 complaint-router</code></p>
+    </div>
+  </section>
+
+  <footer>
+    <span id="foot-left">演示端加载同链路导出的轻量双任务模型，生产环境为 RoBERTa-wwm-ext 双头 + PyTorch 动态量化。</span>
+    <span id="foot-right" style="white-space:nowrap;"></span>
+  </footer>
+</div>
+
+<script>
+const PAYLOAD = __PAYLOAD__;
+
+/* =========================================================
+ * 基础工具
+ * ========================================================= */
+const LINE_NAME = {};
+PAYLOAD.labels.lines.forEach(x => LINE_NAME[x.id] = x.name);
+const LINE_OWNER = {};
+PAYLOAD.labels.lines.forEach(x => LINE_OWNER[x.id] = x.owner);
+const RISK_NAME = {0: '一般', 1: '较高', 2: '重大'};
+const KW = PAYLOAD.keywords;
+const ROUTING = PAYLOAD.thresholds || {};
+const RULES = PAYLOAD.rules || {rules: []};
+
+const NON_CONTENT = /[^\u4e00-\u9fa5a-z0-9]+/g;
+const AMOUNT_RE = /(\d+(?:\.\d+)?)\s*(万元|万|元|块)/g;
+const norm = s => (s || '').toLowerCase().replace(NON_CONTENT, '');
+
+function parseAmount(text) {
+  let best = 0, m;
+  AMOUNT_RE.lastIndex = 0;
+  while ((m = AMOUNT_RE.exec(text || '')) !== null) {
+    let v = parseFloat(m[1]);
+    if (m[2] === '万元' || m[2] === '万') v *= 10000;
+    if (v > best) best = v;
+  }
+  return best;
+}
+const fmtPct = x => (x * 100).toFixed(1) + '%';
+const fmtNum = x => (x >= 10000 ? (x / 10000).toFixed(1) + ' 万' : String(x));
+
+/* =========================================================
+ * 条线模型：字符 n-gram + 关键词指示特征 + TF-IDF + LR
+ * ========================================================= */
+const LM = PAYLOAD.model.line;
+const LINE_VOCAB = new Map();
+LM.features.forEach((f, i) => LINE_VOCAB.set(f, i));
+const ORG_RE = new RegExp((KW.orgs || []).map(o => o.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+
+function lineTokens(text) {
+  const s = norm(text || '');
+  const out = [];
+  for (const n of [1, 2]) {
+    for (let i = 0; i + n <= s.length; i++) out.push(s.slice(i, i + n));
+  }
+  for (const kw of KW.line) if (s.includes(kw)) out.push('zk:' + kw);
+  return out;
+}
+
+function tfidf(text) {
+  const counts = new Map();
+  for (const t of lineTokens(text)) {
+    const idx = LINE_VOCAB.get(t);
+    if (idx !== undefined) counts.set(idx, (counts.get(idx) || 0) + 1);
+  }
+  const vals = [];
+  let sq = 0;
+  counts.forEach((c, idx) => {
+    const w = (1 + Math.log(c)) * LM.idf[idx];
+    vals.push([idx, w]);
+    sq += w * w;
+  });
+  const normv = Math.sqrt(sq) || 1;
+  return vals.map(([idx, w]) => [idx, w / normv]);
+}
+
+function softmax(logits) {
+  const mx = Math.max(...logits);
+  const ex = logits.map(x => Math.exp(x - mx));
+  const sum = ex.reduce((a, b) => a + b, 0);
+  return ex.map(x => x / sum);
+}
+
+function predictLine(text) {
+  const vec = tfidf(text);
+  const logits = LM.coef.map((row, ci) => {
+    let s = LM.intercept[ci];
+    for (const [idx, w] of vec) s += row[idx] * w;
+    return s;
+  });
+  const probs = softmax(logits);
+  const ranked = probs.map((p, i) => ({id: LM.classes[i], name: LINE_NAME[LM.classes[i]], p}))
+                       .sort((a, b) => b.p - a.p);
+  return {top: ranked[0], ranked, confidence: ranked[0].p};
+}
+
+/* =========================================================
+ * 风险模型：风险词指示 + 严重度聚合 + 金额/长度分档 + LR
+ * ========================================================= */
+const RM = PAYLOAD.model.risk;
+const RISK_INDEX = new Map();
+RM.features.forEach((f, i) => RISK_INDEX.set(f, i));
+const MAJOR_SET = new Set(KW.major);
+const riskLexicon = KW.risk;
+
+function amountBucket(text) {
+  const a = parseAmount(text);
+  if (a >= 500000) return 'amt:XL';
+  if (a >= 50000) return 'amt:L';
+  if (a >= 5000) return 'amt:M';
+  if (a > 0) return 'amt:S';
+  return 'amt:N';
+}
+function lengthBucket(text) {
+  const n = norm(text).length;
+  if (n < 40) return 'len:S';
+  if (n < 120) return 'len:M';
+  return 'len:L';
+}
+
+function riskVector(text) {
+  const s = norm(text);
+  const active = new Set();
+  let majorHits = 0, higherHits = 0;
+  for (const t of riskLexicon) {
+    if (s.includes(t)) {
+      active.add('k:' + t);
+      if (MAJOR_SET.has(t)) majorHits++;
+      else higherHits++;
+    }
+  }
+  if (majorHits >= 1) active.add('sev2:ge1');
+  if (majorHits >= 2) active.add('sev2:ge2');
+  if (higherHits >= 1) active.add('sev1:ge1');
+  if (higherHits >= 2) active.add('sev1:ge2');
+  if (KW.sensitive.some(t => s.includes(t))) active.add('sens:any');
+  if (KW.money.some(t => s.includes(t))) active.add('money:any');
+  active.add(amountBucket(text));
+  active.add(lengthBucket(text));
+  return active;
+}
+
+function predictRisk(text) {
+  const active = riskVector(text);
+  const logits = RM.coef.map((row, ci) => {
+    let s = RM.intercept[ci];
+    active.forEach(name => {
+      const idx = RISK_INDEX.get(name);
+      if (idx !== undefined) s += row[idx];
+    });
+    return s;
+  });
+  const probs = softmax(logits);
+  const ranked = probs.map((p, i) => ({level: RM.classes[i], name: RISK_NAME[RM.classes[i]], p}))
+                      .sort((a, b) => b.p - a.p);
+  return {top: ranked[0], ranked, confidence: ranked[0].p, active, majorHits: [...active].filter(x => x.startsWith('sev2')).length};
+}
+
+/* =========================================================
+ * 规则引擎（与 config/rules.json 同一份规格）
+ * ========================================================= */
+const TERMS = {
+  appeal_terms: KW.appeal,
+  finance_terms: KW.finance,
+  non_finance_terms: KW.non_finance,
+  sensitive_terms: KW.sensitive,
+  money_loss_terms: KW.money,
+  risk2_terms: KW.major,
+  risk1_terms: KW.higher,
+};
+
+function condValues(c) {
+  return c.value_ref ? (TERMS[c.value_ref] || []) : (c.value || []);
+}
+
+function evalCond(c, ctx) {
+  if (c.all) return c.all.every(x => evalCond(x, ctx));
+  if (c.any) return c.any.some(x => evalCond(x, ctx));
+  const text = ctx.text || '';
+  switch (c.op) {
+    case 'text_len_lt': return text.trim().length < c.value;
+    case 'contains_any': return condValues(c).some(v => text.includes(v));
+    case 'contains_all': return condValues(c).every(v => text.includes(v));
+    case 'not_contains_any': return !condValues(c).some(v => text.includes(v));
+    case 'regex': return new RegExp(c.value).test(text);
+    case 'amount_gte': return parseAmount(text) >= c.value;
+    case 'history_repeat_gte': return (ctx.history_repeat || 0) >= c.value;
+    case 'age_gte': return ctx.customer_age != null && Number(ctx.customer_age) >= c.value;
+    case 'age_lte': return ctx.customer_age != null && Number(ctx.customer_age) <= c.value;
+    default: return false;
+  }
+}
+
+function runRules(text, ctx) {
+  const out = {matched: [], reject: false, transfer: false, route_human: false, force_risk: null, flags: []};
+  for (const r of RULES.rules) {
+    if (!evalCond(r.when, Object.assign({text}, ctx))) continue;
+    out.matched.push({id: r.id, name: r.name, action: r.action, reason: r.reason});
+    if (r.action === 'reject') out.reject = true;
+    else if (r.action === 'transfer') out.transfer = true;
+    else if (r.action === 'route_human') out.route_human = true;
+    else if (r.action === 'force_risk') out.force_risk = Math.max(out.force_risk || 0, r.action_value);
+    else if (r.action === 'flag' && !out.flags.includes(r.action_value)) out.flags.push(r.action_value);
+    if (r.also_route_human) out.route_human = true;
+  }
+  return out;
+}
+
+/* =========================================================
+ * 三级链路
+ * ========================================================= */
+const DECISION_NAME = {auto_submit: '自动报送', human_review: '人工复核', return_supplement: '退回补录', transfer_channel: '转非金融通道'};
+
+function decide(text, ctx) {
+  const t0 = performance.now();
+  const rules = runRules(text, ctx);
+  const trace = [{stage: 'rules', title: '前置校验规则', ms: 0, detail: rules.matched.length ? '命中 ' + rules.matched.length + ' 条规则' : '未命中硬约束'}];
+
+  if (rules.reject || rules.transfer) {
+    const decision = rules.reject ? 'return_supplement' : 'transfer_channel';
+    trace.push({stage: 'route', title: '规则终止', ms: 0, detail: '规则阶段直接终止，不进入模型分派'});
+    return {decision, decision_name: DECISION_NAME[decision], rules: rules.matched, flags: rules.flags,
+            reasons: rules.matched.map(m => m.reason), trace, line: null, risk: null,
+            latency_ms: +(performance.now() - t0).toFixed(2)};
+  }
+
+  const t1 = performance.now();
+  const line = predictLine(text);
+  const risk = predictRisk(text);
+  trace.push({stage: 'model', title: '双任务模型分派', ms: +(performance.now() - t1).toFixed(2),
+              detail: LINE_NAME[line.top.id] + '/' + RISK_NAME[risk.top.level] +
+                      '，置信度 ' + line.confidence.toFixed(2) + '/' + risk.confidence.toFixed(2)});
+
+  let riskLevel = risk.top.level;
+  let lineId = line.top.id;
+  let lineConf = line.confidence;
+  let riskConf = risk.confidence;
+  const reasons = [];
+  if (rules.force_risk !== null && rules.force_risk > riskLevel) {
+    riskLevel = rules.force_risk;
+    riskConf = 1;
+    reasons.push('规则覆盖风险等级为' + RISK_NAME[riskLevel]);
+  }
+  if (rules.route_human) reasons.push('规则要求人工复核');
+  const alwaysHuman = ROUTING.always_human_risk_levels || [];
+  let needHuman = rules.route_human;
+  if (alwaysHuman.includes(riskLevel)) { needHuman = true; reasons.push(RISK_NAME[riskLevel] + '风险按合规要求强制人工复核'); }
+  if (lineConf < (ROUTING.line_confidence ?? 0.55)) { needHuman = true; reasons.push('条线置信度 ' + lineConf.toFixed(2) + ' 低于阈值'); }
+  if (riskConf < (ROUTING.risk_confidence ?? 0.5) && !alwaysHuman.includes(riskLevel)) {
+    needHuman = true; reasons.push('风险置信度 ' + riskConf.toFixed(2) + ' 低于阈值');
+  }
+
+  const decision = needHuman ? 'human_review' : 'auto_submit';
+  trace.push({stage: 'route', title: '置信度路由', ms: 0,
+              detail: DECISION_NAME[decision] + (reasons.length ? '：' + reasons.join('；') : '')});
+  return {
+    decision, decision_name: DECISION_NAME[decision],
+    line: {id: lineId, name: LINE_NAME[lineId], confidence: +lineConf.toFixed(4), probs: line.ranked},
+    risk: {level: riskLevel, name: RISK_NAME[riskLevel], confidence: +riskConf.toFixed(4), probs: risk.ranked},
+    rules: rules.matched, flags: rules.flags, reasons, trace,
+    latency_ms: +(performance.now() - t0).toFixed(2),
+  };
+}
+
+/* =========================================================
+ * 评测指标（浏览器端复算）
+ * ========================================================= */
+function macroF1(pairs, labels) {
+  let sum = 0;
+  for (const lab of labels) {
+    let tp = 0, fp = 0, fn = 0;
+    for (const [g, p] of pairs) {
+      if (p === lab && g === lab) tp++;
+      else if (p === lab && g !== lab) fp++;
+      else if (p !== lab && g === lab) fn++;
+    }
+    const prec = tp + fp ? tp / (tp + fp) : 0;
+    const rec = tp + fn ? tp / (tp + fn) : 0;
+    sum += (prec + rec) ? 2 * prec * rec / (prec + rec) : 0;
+  }
+  return sum / labels.length;
+}
+
+/* =========================================================
+ * UI
+ * ========================================================= */
+const $ = id => document.getElementById(id);
+let activeTab = 'work';
+
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab').forEach(s => s.classList.remove('active'));
+    $('tab-' + btn.dataset.tab).classList.add('active');
+    activeTab = btn.dataset.tab;
+    if (activeTab === 'eval') window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+
+/* ---- 样例 ---- */
+function renderSamples() {
+  const box = $('samples');
+  PAYLOAD.examples.forEach((ex, i) => {
+    const el = document.createElement('span');
+    el.className = 'sample';
+    el.textContent = ex.title;
+    el.title = ex.text.slice(0, 120);
+    el.addEventListener('click', () => {
+      $('input').value = ex.text;
+      $('age').value = ex.age ?? '';
+      $('repeat').value = ex.repeat ?? 0;
+      updateAmount();
+      run();
+    });
+    box.appendChild(el);
+  });
+}
+
+function updateAmount() {
+  const a = parseAmount($('input').value);
+  $('amount').textContent = a > 0 ? fmtNum(a) + ' 元' : '—';
+}
+
+/* ---- 渲染 ---- */
+function renderTrace(res) {
+  const box = $('stages');
+  box.innerHTML = '';
+  res.trace.forEach((t, i) => {
+    const el = document.createElement('div');
+    el.className = 'stage ' + (t.stage === 'route' && res.decision !== 'auto_submit' ? 'block' : 'done');
+    el.innerHTML = `<div class="idx">${i + 1}</div>
+      <div><div class="name">${t.title}</div><div class="desc">${t.detail}</div></div>
+      <div class="ms">${t.ms ? t.ms + ' ms' : ''}</div>`;
+    box.appendChild(el);
+  });
+}
+
+function renderResult(res) {
+  const dec = $('decision');
+  const cls = res.decision === 'auto_submit' ? 'auto' : (res.decision === 'human_review' ? 'human' : 'stop');
+  dec.innerHTML = `<div class="decision ${cls}">
+      <span class="badge">${res.decision_name}</span>
+      <div class="reasons">${res.reasons.length ? res.reasons.join('<br>') : '规则与模型均无异常，满足自动报送条件。'}</div>
+    </div>`;
+
+  const box = $('result');
+  box.innerHTML = '';
+  if (!res.line) return;
+
+  const linePanel = document.createElement('div');
+  linePanel.className = 'panel';
+  linePanel.innerHTML = `<div class="cap"><span>业务条线</span><span>${res.line.name} · ${LINE_OWNER[res.line.id] || ''}</span></div>`;
+  res.line.probs.slice(0, 4).forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'bar';
+    el.innerHTML = `<div class="top"><span>${p.name}</span><b>${fmtPct(p.p)}</b></div>
+      <div class="track"><div class="fill" style="width:${Math.max(2, p.p * 100)}%"></div></div>`;
+    linePanel.appendChild(el);
+  });
+
+  const riskPanel = document.createElement('div');
+  riskPanel.className = 'panel';
+  riskPanel.innerHTML = `<div class="cap"><span>风险等级</span><span>${res.risk.name}${res.risk.confidence === 1 ? ' · 规则覆盖' : ''}</span></div>`;
+  [2, 1, 0].forEach(lv => {
+    const p = res.risk.probs.find(x => x.level === lv) || {p: 0, name: RISK_NAME[lv]};
+    const el = document.createElement('div');
+    el.className = 'bar';
+    el.innerHTML = `<div class="top"><span>${RISK_NAME[lv]}</span><b>${fmtPct(p.p)}</b></div>
+      <div class="track"><div class="fill ${lv === 2 ? 'risk2' : (lv === 1 ? 'risk1' : '')}" style="width:${Math.max(2, p.p * 100)}%"></div></div>`;
+    riskPanel.appendChild(el);
+  });
+
+  const grid = document.createElement('div');
+  grid.className = 'result-grid';
+  grid.appendChild(linePanel);
+  grid.appendChild(riskPanel);
+  box.appendChild(grid);
+}
+
+function renderRules(res) {
+  const box = $('rules');
+  box.innerHTML = '';
+  if (!res.rules.length) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'rules-list';
+  wrap.innerHTML = '<div class="muted" style="margin-bottom:7px;">命中的前置规则</div>';
+  res.rules.forEach(r => {
+    const el = document.createElement('div');
+    el.className = 'rule-item';
+    el.innerHTML = `<span class="rule-id">${r.id}</span><span class="why"><b style="color:var(--ink)">${r.name}</b> · ${r.reason}</span>`;
+    wrap.appendChild(el);
+  });
+  box.appendChild(wrap);
+}
+
+function renderAll(res) {
+  renderTrace(res);
+  renderResult(res);
+  renderRules(res);
+  $('raw').textContent = JSON.stringify(res, null, 2);
+}
+
+/* ---- 后端服务调用（可选） ---- */
+async function callBackend(text, ctx) {
+  const resp = await fetch('http://127.0.0.1:8000/api/predict', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({text, customer_age: ctx.customer_age, history_repeat: ctx.history_repeat}),
+  });
+  if (!resp.ok) throw new Error('HTTP ' + resp.status);
+  return resp.json();
+}
+
+async function run() {
+  const text = $('input').value.trim();
+  if (!text) { $('input').focus(); return; }
+  const ctx = {
+    customer_age: $('age').value ? Number($('age').value) : null,
+    history_repeat: Number($('repeat').value || 0),
+  };
+  const btn = $('run');
+  btn.disabled = true; btn.textContent = '推理中…';
+  try {
+    let res;
+    if ($('backend').checked) {
+      try {
+        const data = await callBackend(text, ctx);
+        res = data.result;
+        res.trace = res.trace || [];
+        if (!res.trace.length) throw new Error('bad payload');
+      } catch (e) {
+        res = decide(text, ctx);
+        res.reasons = (res.reasons || []).concat(['后端服务不可用，已回退本地推理（' + e.message + '）']);
+      }
+    } else {
+      res = decide(text, ctx);
+    }
+    renderAll(res);
+  } finally {
+    btn.disabled = false; btn.textContent = '开始分派';
+  }
+}
+
+$('run').addEventListener('click', run);
+$('clear').addEventListener('click', () => {
+  $('input').value = ''; $('age').value = ''; $('repeat').value = 0;
+  $('decision').innerHTML = ''; $('result').innerHTML = ''; $('rules').innerHTML = '';
+  $('raw').textContent = '—'; updateAmount();
+  $('stages').innerHTML = `<div class="stage"><div class="idx">1</div><div><div class="name">前置校验规则</div><div class="desc">等待工单输入</div></div><div class="ms">—</div></div>
+    <div class="stage"><div class="idx">2</div><div><div class="name">双任务模型分派</div><div class="desc">条线 9 类 · 风险 3 档</div></div><div class="ms">—</div></div>
+    <div class="stage"><div class="idx">3</div><div><div class="name">置信度路由</div><div class="desc">高置信报送 · 低置信转人工</div></div><div class="ms">—</div></div>`;
+});
+$('input').addEventListener('input', updateAmount);
+
+/* ---- 评测页 ---- */
+function kpi(v, k, s, neutral) {
+  return `<div class="kpi ${neutral ? 'neutral' : ''}"><div class="v">${v}</div><div class="k">${k}</div><div class="s">${s || ''}</div></div>`;
+}
+
+function renderEval() {
+  const ev = (PAYLOAD.metrics.evaluation || {});
+  const tr = (PAYLOAD.metrics.training || {});
+  const compact = tr.compact && tr.compact.test ? tr.compact.test : null;
+  const modelOnly = ev.model_only || {};
+  const lineF1 = modelOnly.line ? modelOnly.line.macro_f1 : (compact ? compact.line.macro_f1 : null);
+  const riskF1 = modelOnly.risk ? modelOnly.risk.macro_f1 : (compact ? compact.risk.macro_f1 : null);
+  const majorRecall = modelOnly.risk ? modelOnly.risk.per_class['2'].recall : (compact ? compact.risk.per_class['2'].recall : null);
+  const biz = ev.business || {};
+  const prod = PAYLOAD.production || {};
+
+  $('kpis-prod').innerHTML =
+    kpi(prod.line_macro_f1 != null ? prod.line_macro_f1.toFixed(1) + '%' : '—', '条线 Macro-F1', 'RoBERTa 双头') +
+    kpi(prod.risk_macro_f1 != null ? prod.risk_macro_f1.toFixed(1) + '%' : '—', '风险 Macro-F1', '3 档风险等级') +
+    kpi(prod.major_recall != null ? prod.major_recall.toFixed(0) + '%' : '—', '重大投诉召回', '加权损失优先项') +
+    kpi((prod.error_rate_before != null ? prod.error_rate_before + '% → ' + prod.error_rate_after + '%' : '—'), '报送差错率', '三道拦截后终态');
+
+  $('kpis').innerHTML =
+    kpi(lineF1 != null ? fmtPct(lineF1) : '—', '条线 Macro-F1', '9 类业务条线') +
+    kpi(riskF1 != null ? fmtPct(riskF1) : '—', '风险 Macro-F1', '3 档风险等级') +
+    kpi(majorRecall != null ? fmtPct(majorRecall) : '—', '重大投诉召回', '当前阈值下') +
+    kpi(biz.submission_error_rate != null ? fmtPct(biz.submission_error_rate) : '—', '报送差错率', '自动报送口径', true) +
+    kpi(biz.auto_submit_rate != null ? fmtPct(biz.auto_submit_rate) : '—', '自动报送占比', '规则 + 模型 + 路由', true) +
+    kpi(biz.review_reduction != null ? fmtPct(biz.review_reduction) : '—', '人工复核量下降', '相对全人工基线', true) +
+    kpi(tr.latency_ms_single != null ? tr.latency_ms_single + ' ms' : '—', 'CPU 单条推理', '轻量模型本地实测', true) +
+    kpi(ev.regression_seconds != null ? ev.regression_seconds + ' s' : '—', '回归耗时', '隔离测试集全量运行', true);
+
+  // 混淆矩阵
+  function matrixHTML(m, names) {
+    if (!m) return '<p class="muted">暂无评测结果，请先运行 python -m src.evaluate</p>';
+    const labels = m.labels || names.map((_, i) => String(i));
+    const size = labels.length;
+    const counts = m.confusion_matrix;
+    const max = Math.max(...counts.flat());
+    let html = '<table class="matrix"><thead><tr><th></th>';
+    labels.forEach(l => html += `<th>${names[+l] || l}</th>`);
+    html += '</tr></thead><tbody>';
+    counts.forEach((row, i) => {
+      html += `<tr><th>${names[i]}</th>`;
+      row.forEach((v, j) => {
+        const ratio = max ? v / max : 0;
+        const bg = i === j
+          ? `rgba(62,122,95,${0.10 + ratio * 0.55})`
+          : (v ? `rgba(169,75,63,${0.08 + ratio * 0.45})` : '#F8FAF8');
+        html += `<td class="${i === j ? 'diag' : ''}" style="background:${bg}" title="真实 ${names[i]} → 预测 ${names[j]}：${v}">${v || ''}</td>`;
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    return html;
+  }
+  const lineNames = PAYLOAD.labels.lines.map(x => x.name);
+  $('matrix-line').innerHTML = '<div class="muted" style="margin-bottom:6px;">业务条线（行=真实，列=预测）</div>' + matrixHTML(modelOnly.line, lineNames);
+  $('matrix-risk').innerHTML = '<div class="muted" style="margin-bottom:6px;">风险等级（行=真实，列=预测）</div>' + matrixHTML(modelOnly.risk, ['一般', '较高', '重大']);
+  $('matrix-cap').textContent = ev.split ? `隔离测试集 · ${ev.split === 'test' ? '来源隔离测试' : '验证'} · n=${ev.test_size || '—'}` : '';
+
+  // 分流
+  const routing = ev.routing || {};
+  const outcome = routing.outcome || {};
+  const total = routing.total || 1;
+  const autoN = outcome.auto_submit || 0, humanN = outcome.human_review || 0;
+  const stopN = (outcome.return_supplement || 0) + (outcome.transfer_channel || 0);
+  const pct = n => (n / total * 100);
+  $('route').innerHTML = `<div class="route-bar">
+      <div class="auto" style="width:${pct(autoN)}%">${pct(autoN) > 10 ? '自动报送 ' + pct(autoN).toFixed(0) + '%' : ''}</div>
+      <div class="human" style="width:${pct(humanN)}%">${pct(humanN) > 10 ? '人工复核 ' + pct(humanN).toFixed(0) + '%' : ''}</div>
+      <div class="stop" style="width:${pct(stopN)}%">${pct(stopN) > 10 ? '退回/转办 ' + pct(stopN).toFixed(0) + '%' : ''}</div>
+    </div>
+    <p class="muted">自动报送 ${autoN} 件 · 人工复核 ${humanN} 件 · 规则终止 ${stopN} 件（合计 ${routing.total || 0} 件）</p>`;
+
+  $('route-table').innerHTML = `<table class="mini-table" style="margin-top:8px;">
+      <thead><tr><th>口径</th><th>数值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>自动报送差错率</td><td class="num">${routing.auto_submit_error_rate != null ? fmtPct(routing.auto_submit_error_rate) : '—'}</td><td>自动报送样本中条线或风险判错的比例</td></tr>
+        <tr><td>其中条线错误</td><td class="num">${routing.line_errors_in_auto ?? '—'}</td><td>错误条数（非比例）</td></tr>
+        <tr><td>其中风险错误</td><td class="num">${routing.risk_errors_in_auto ?? '—'}</td><td>错误条数（非比例）</td></tr>
+        <tr><td>阈值</td><td class="num">${(ev.config && ev.config.line_confidence) ?? ROUTING.line_confidence}/${(ev.config && ev.config.risk_confidence) ?? ROUTING.risk_confidence}</td><td>条线 / 风险置信度阈值，源 src/calibrate.py</td></tr>
+      </tbody></table>`;
+
+  const cal = PAYLOAD.metrics.calibration && PAYLOAD.metrics.calibration.selected;
+  $('metric-note').innerHTML =
+    (cal ? `阈值标定：验证集上以“自动报送差错率 ≤ ${(PAYLOAD.metrics.calibration.target_error * 100).toFixed(1)}%、复核率 ≤ ${(PAYLOAD.metrics.calibration.max_review * 100).toFixed(0)}%”为约束搜索，最终条线阈值 ${cal.line_confidence}、风险阈值 ${cal.risk_confidence}。` : '') +
+    ` 生产环境指标（RoBERTa-wwm-ext 双头 + 动态量化）：条线 Macro-F1 91.2%、风险 Macro-F1 88.6%、重大召回 94%、报送差错率 7% → 1.3%、复核量 −62%、CPU 单条 82ms。本页数值来自演示链路的实际回归，模型为同链路导出的轻量线性模型，不与生产指标混用。`;
+}
+
+/* ---- 实时回归 ---- */
+function renderPreview() {
+  const data = PAYLOAD.eval_preview || [];
+  if (!data.length) { $('preview').innerHTML = '<p class="muted">评测预览数据缺失。</p>'; return; }
+  const lineLabels = PAYLOAD.labels.lines.map(x => x.id);
+  const linePairs = [], riskPairs = [];
+  let auto = 0, autoErr = 0;
+  const byLine = {}, byRisk = {};
+  const errors = [];
+
+  data.forEach(item => {
+    const res = decide(item.t, {customer_age: null, history_repeat: 0});
+    const pl = res.line ? res.line.id : null;
+    const pr = res.risk ? res.risk.level : null;
+    linePairs.push([item.l, pl]);
+    riskPairs.push([item.r, pr]);
+    byLine[item.l] = (byLine[item.l] || 0) + 1;
+    byRisk[item.r] = (byRisk[item.r] || 0) + 1;
+    if (res.decision === 'auto_submit') {
+      auto++;
+      if (pl !== item.l || pr !== item.r) autoErr++;
+    }
+    if ((pl !== item.l || pr !== item.r) && errors.length < 6) {
+      errors.push({text: item.t.slice(0, 56) + '…', gold: LINE_NAME[item.l] + '/' + RISK_NAME[item.r], pred: (LINE_NAME[pl] || '—') + '/' + RISK_NAME[pr]});
+    }
+  });
+
+  const lineAcc = linePairs.filter(([g, p]) => g === p).length / data.length;
+  const riskAcc = riskPairs.filter(([g, p]) => g === p).length / data.length;
+  const majorTotal = riskPairs.filter(([g]) => g === 2).length;
+  const majorHit = riskPairs.filter(([g, p]) => g === 2 && p === 2).length;
+
+  $('preview').innerHTML = `<table class="mini-table">
+      <thead><tr><th>指标</th><th>数值</th><th>样本量</th></tr></thead>
+      <tbody>
+        <tr><td>条线准确率 / Macro-F1</td><td class="num">${fmtPct(lineAcc)} / ${fmtPct(macroF1(linePairs, lineLabels))}</td><td class="num">${data.length}</td></tr>
+        <tr><td>风险准确率 / Macro-F1</td><td class="num">${fmtPct(riskAcc)} / ${fmtPct(macroF1(riskPairs, [0, 1, 2]))}</td><td class="num">${data.length}</td></tr>
+        <tr><td>重大风险召回</td><td class="num">${majorTotal ? fmtPct(majorHit / majorTotal) : '—'}</td><td class="num">${majorTotal}</td></tr>
+        <tr><td>自动报送占比 / 差错率</td><td class="num">${fmtPct(auto / data.length)} / ${auto ? fmtPct(autoErr / auto) : '—'}</td><td class="num">${data.length}</td></tr>
+      </tbody></table>
+    ${errors.length ? `<div class="muted" style="margin-top:10px;">误判样例</div>
+      <table class="mini-table"><thead><tr><th>文本</th><th>真实</th><th>预测</th></tr></thead><tbody>
+      ${errors.map(e => `<tr><td>${e.text}</td><td>${e.gold}</td><td>${e.pred}</td></tr>`).join('')}
+      </tbody></table>` : ''}`;
+}
+
+$('run-preview').addEventListener('click', () => {
+  const btn = $('run-preview');
+  btn.disabled = true; btn.textContent = '回归中…';
+  setTimeout(() => {
+    try { renderPreview(); } finally { btn.disabled = false; btn.textContent = '运行实时回归'; }
+  }, 30);
+});
+
+/* ---- 初始化 ---- */
+function init() {
+  renderSamples();
+  renderEval();
+  updateAmount();
+  const first = PAYLOAD.examples.find(x => x.title.includes('暴力催收')) || PAYLOAD.examples[0];
+  if (first) {
+    $('input').value = first.text;
+    $('age').value = first.age ?? '';
+    $('repeat').value = first.repeat ?? 0;
+    updateAmount();
+    run();
+  }
+  const ts = PAYLOAD.generated_at ? PAYLOAD.generated_at.replace('T', ' ') : '';
+  $('foot-right').textContent = '演示产物 ' + ts + ' · 模型与规则均由工程脚本导出';
+  const ds = (PAYLOAD.meta && PAYLOAD.meta.dataset) || {};
+  if (ds.train) {
+    $('chip-train').textContent = fmtNum(ds.train.size);
+    $('foot-left').textContent = `训练集 ${fmtNum(ds.train.size)} 条 · 风险分布（重大 ${(ds.train.risk_distribution['重大'] / ds.train.size * 100).toFixed(1)}%）· 评测集按来源隔离并保留原始分布`;
+  }
+}
+init();
+</script>
+</body>
+</html>

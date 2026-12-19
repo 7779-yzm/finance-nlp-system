@@ -1,0 +1,12 @@
+# 运行服务与轻量链路所需依赖
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.5
+scikit-learn>=1.3
+scipy>=1.10
+numpy>=1.24
+joblib>=1.3
+
+# 生产模型（RoBERTa-wwm-ext 双头）训练与量化可选依赖，未安装不影响服务与演示
+# torch>=2.1
+# transformers>=4.38

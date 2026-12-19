@@ -1,0 +1,394 @@
+{
+  "generated_at": "2026-12-19T13:00:25",
+  "split": "test",
+  "test_size": 5872,
+  "model_only": {
+    "line": {
+      "macro_f1": 0.8368,
+      "accuracy": 0.8651,
+      "per_class": {
+        "credit_card": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 767
+        },
+        "loan": {
+          "precision": 0.8598,
+          "recall": 0.618,
+          "f1": 0.7192,
+          "support": 665
+        },
+        "consumer_finance": {
+          "precision": 0.8801,
+          "recall": 1.0,
+          "f1": 0.9362,
+          "support": 778
+        },
+        "payment": {
+          "precision": 0.8444,
+          "recall": 1.0,
+          "f1": 0.9157,
+          "support": 760
+        },
+        "wealth": {
+          "precision": 1.0,
+          "recall": 0.9984,
+          "f1": 0.9992,
+          "support": 641
+        },
+        "insurance": {
+          "precision": 1.0,
+          "recall": 0.9985,
+          "f1": 0.9993,
+          "support": 671
+        },
+        "deposit": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 474
+        },
+        "credit_report": {
+          "precision": 0.4916,
+          "recall": 0.2479,
+          "f1": 0.3296,
+          "support": 472
+        },
+        "other": {
+          "precision": 0.5639,
+          "recall": 0.7189,
+          "f1": 0.6321,
+          "support": 644
+        }
+      },
+      "confusion_matrix": [
+        [
+          767,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          411,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          247
+        ],
+        [
+          0,
+          0,
+          778,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          760,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          640,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          670,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          474,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          105,
+          140,
+          0,
+          0,
+          0,
+          117,
+          110
+        ],
+        [
+          0,
+          67,
+          0,
+          0,
+          0,
+          0,
+          0,
+          114,
+          463
+        ]
+      ],
+      "labels": [
+        "credit_card",
+        "loan",
+        "consumer_finance",
+        "payment",
+        "wealth",
+        "insurance",
+        "deposit",
+        "credit_report",
+        "other"
+      ]
+    },
+    "risk": {
+      "macro_f1": 0.8524,
+      "accuracy": 0.8697,
+      "per_class": {
+        "0": {
+          "precision": 0.85,
+          "recall": 1.0,
+          "f1": 0.9189,
+          "support": 4336
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.4688,
+          "f1": 0.6383,
+          "support": 1440
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          4336,
+          0,
+          0
+        ],
+        [
+          765,
+          675,
+          0
+        ],
+        [
+          0,
+          0,
+          96
+        ]
+      ],
+      "labels": [
+        "0",
+        "1",
+        "2"
+      ]
+    }
+  },
+  "routing": {
+    "total": 5872,
+    "outcome": {
+      "auto_submit": 3036,
+      "human_review": 2836
+    },
+    "auto_submit_rate": 0.517,
+    "human_review_rate": 0.483,
+    "auto_submit_errors": 51,
+    "auto_submit_error_rate": 0.0168,
+    "line_errors_in_auto": 39,
+    "risk_errors_in_auto": 12
+  },
+  "business": {
+    "review_reduction": 0.517,
+    "work_time_reduction": 0.4308,
+    "auto_submit_rate": 0.517,
+    "submission_error_rate": 0.0168
+  },
+  "error_samples": [
+    {
+      "text": "本人2023年6月8日在南京的华信财险网点咨询并办理了相关业务，本人保单到期领取年金，华信财险系统显示金额与合同不符，少发360000元，要求核对并补发。",
+      "gold": "insurance/较高",
+      "pred": "insurance/一般",
+      "line_conf": 0.8804,
+      "risk_conf": 0.9563
+    },
+    {
+      "text": "汇通支付发送营销短信未征得本人同意，退订后仍持续发送，要求停止发送并删除号码。本人使用汇通支付转账3260元，页面提示两小时到账但实际次日才到，要求说明到账时效并优化提示。",
+      "gold": "credit_report/一般",
+      "pred": "payment/一般",
+      "line_conf": 0.6691,
+      "risk_conf": 0.9593
+    },
+    {
+      "text": "本人2023年5月6日在苏州的鼎诚保险网点咨询并办理了相关业务，本人保单到期领取年金，鼎诚保险系统显示金额与合同不符，少发4280元，要求核对并补发。已多次联系客服未果，现要求鼎诚保险在5个工作日内书面答复。",
+      "gold": "insurance/较高",
+      "pred": "insurance/一般",
+      "line_conf": 0.8854,
+      "risk_conf": 0.9571
+    },
+    {
+      "text": "本人于2023年6月8日通过汇通支付App办理业务，汇通支付发送营销短信未征得本人同意，退订后仍持续发送，要求停止发送并删除号码。本人使用汇通支付转账258000元，页面提示两小时到账但实际次日才到，希望说明到账时效并优化提示。请汇通支付核",
+      "gold": "credit_report/一般",
+      "pred": "payment/一般",
+      "line_conf": 0.715,
+      "risk_conf": 0.9653
+    },
+    {
+      "text": "本人2023年5月17日在南京的华信财险网点咨询并办理了相关业务，本人保单到期领取年金，华信财险系统显示金额与合同不符，少发3260元，要求核对并补发。已多次联系客服未果，现要求华信财险在5个工作日内书面答复。",
+      "gold": "insurance/较高",
+      "pred": "insurance/一般",
+      "line_conf": 0.87,
+      "risk_conf": 0.9571
+    },
+    {
+      "text": "本人于2023年5月29日通过汇通支付App办理业务，汇通支付发送营销短信未征得本人同意，退订后仍持续发送，要求停止发送并删除号码。请汇通支付于7日内回复处理结果，并说明收费与计息依据。",
+      "gold": "credit_report/一般",
+      "pred": "payment/一般",
+      "line_conf": 0.6232,
+      "risk_conf": 0.9606
+    },
+    {
+      "text": "易融消费金融将本人逾期记录错误上报，实际已按期还款，要求更正征信并出具说明。本人已保存相关凭证，可随时提供，请易融消费金融尽快核查。易融消费金融在本人不知情的情况下开通先享后付会员，每月扣费386元，要求取消会员并退还全部费用。",
+      "gold": "credit_report/较高",
+      "pred": "consumer_finance/较高",
+      "line_conf": 0.6621,
+      "risk_conf": 0.9927
+    },
+    {
+      "text": "易融消费金融将本人逾期记录错误上报，实际已按期还款，要求更正征信并出具说明。请易融消费金融核实情况并尽快处理，否则本人将继续通过正规渠道反映。",
+      "gold": "credit_report/较高",
+      "pred": "consumer_finance/较高",
+      "line_conf": 0.6016,
+      "risk_conf": 0.9597
+    },
+    {
+      "text": "本人2023年5月6日在天津的易融消费金融网点咨询并办理了相关业务，易融消费金融将本人逾期记录错误上报，实际已按期还款，要求更正征信并出具说明。",
+      "gold": "credit_report/较高",
+      "pred": "consumer_finance/较高",
+      "line_conf": 0.632,
+      "risk_conf": 0.9647
+    },
+    {
+      "text": "易融消费金融将本人逾期记录错误上报，实际已按期还款，要求更正征信并出具说明。如仍无处理结果，本人将保留进一步反映的权利，请易融消费金融重视。",
+      "gold": "credit_report/较高",
+      "pred": "consumer_finance/较高",
+      "line_conf": 0.6386,
+      "risk_conf": 0.9597
+    },
+    {
+      "text": "现就以下情况向易融消费金融提出投诉：易融消费金融将本人逾期记录错误上报，实际已按期还款，要求更正征信并出具说明。如仍无处理结果，本人将保留进一步反映的权利，请易融消费金融重视。",
+      "gold": "credit_report/较高",
+      "pred": "consumer_finance/较高",
+      "line_conf": 0.6646,
+      "risk_conf": 0.9597
+    },
+    {
+      "text": "本人2023年2月18日在武汉的华信财险网点咨询并办理了相关业务，本人保单到期领取年金，华信财险系统显示金额与合同不符，少发5280元，要求核对并补发。",
+      "gold": "insurance/较高",
+      "pred": "insurance/一般",
+      "line_conf": 0.8842,
+      "risk_conf": 0.956
+    },
+    {
+      "text": "本人2023年3月2日在广州办理业务时遇到以下问题：汇通支付发送营销短信未征得本人同意，退订后仍持续发送，要求停止发送并删除号码。本人已保存相关凭证，可随时提供，请汇通支付尽快核查。",
+      "gold": "credit_report/一般",
+      "pred": "payment/一般",
+      "line_conf": 0.6198,
+      "risk_conf": 0.9606
+    },
+    {
+      "text": "本人是易融消费金融的存量客户，现投诉如下：易融消费金融将本人逾期记录错误上报，实际已按期还款，要求更正征信并出具说明。如仍无处理结果，本人将保留进一步反映的权利，请易融消费金融重视。",
+      "gold": "credit_report/较高",
+      "pred": "consumer_finance/较高",
+      "line_conf": 0.6709,
+      "risk_conf": 0.9597
+    },
+    {
+      "text": "华信银行发送营销短信未征得本人同意，退订后仍持续发送，要求停止发送并删除号码。我使用华信银行转账4280元，页面提示两小时到账但实际次日才到，要求说明到账时效并优化提示。",
+      "gold": "credit_report/一般",
+      "pred": "other/一般",
+      "line_conf": 0.6124,
+      "risk_conf": 0.9593
+    },
+    {
+      "text": "我名下恒安银行账户近期出现异常，具体情况如下：本人办理销户，恒安银行要求必须到原开户网点，跨省无法办理，要求支持线上或异地办理。本人想查询信用贷的还款计划与剩余本金，恒安银行App只显示月供，要求提供完整还款明细并说明计息方式。请恒安银行核",
+      "gold": "loan/一般",
+      "pred": "other/一般",
+      "line_conf": 0.6087,
+      "risk_conf": 0.9721
+    },
+    {
+      "text": "本人使用汇通支付服务已有两年，近期发生的情况如下：汇通支付发送营销短信未征得本人同意，退订后仍持续发送，要求停止发送并删除号码。问题已持续20天，请汇通支付安排专人对接解决。",
+      "gold": "credit_report/一般",
+      "pred": "payment/一般",
+      "line_conf": 0.6035,
+      "risk_conf": 0.9606
+    },
+    {
+      "text": "本人2023年8月21日在成都的安泰人寿网点咨询并办理了相关业务，本人保单到期领取年金，安泰人寿系统显示金额与合同不符，少发22800元，要求核对并补发。",
+      "gold": "insurance/较高",
+      "pred": "insurance/一般",
+      "line_conf": 0.8224,
+      "risk_conf": 0.956
+    },
+    {
+      "text": "本人2023年5月17日在南京的鼎诚保险网点咨询并办理了相关业务，本人保单到期领取年金，鼎诚保险系统显示金额与合同不符，少发4680元，要求核对并补发。",
+      "gold": "insurance/较高",
+      "pred": "insurance/一般",
+      "line_conf": 0.8541,
+      "risk_conf": 0.9571
+    },
+    {
+      "text": "本人是汇通支付的存量客户，现投诉如下：汇通支付发送营销短信未征得本人同意，退订后仍持续发送，要求停止发送并删除号码。本人已保存相关凭证，可随时提供，请汇通支付尽快核查。",
+      "gold": "credit_report/一般",
+      "pred": "payment/一般",
+      "line_conf": 0.6293,
+      "risk_conf": 0.9606
+    }
+  ],
+  "regression_seconds": 10.67,
+  "config": {
+    "line_confidence": 0.6,
+    "risk_confidence": 0.93,
+    "always_human_risk_levels": [
+      2
+    ]
+  }
+}

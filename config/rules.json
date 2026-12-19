@@ -1,0 +1,211 @@
+{
+  "version": "1.0.0",
+  "description": "决策层声明式规则规格。Python 规则引擎（src/rules_engine.py）与演示前端（demo/index.html）执行同一份规格，避免口径漂移。",
+  "routing": {
+    "line_confidence": 0.6,
+    "risk_confidence": 0.93,
+    "always_human_risk_levels": [
+      2
+    ],
+    "auto_audit_rate": 0.05,
+    "note": "line/risk 置信度阈值由 src/calibrate.py 在隔离验证集上标定；重大风险强制人工复核（合规硬要求），不参与自动报送。"
+  },
+  "rules": [
+    {
+      "id": "R001",
+      "name": "文本过短，要素不全",
+      "stage": "precheck",
+      "when": {
+        "op": "text_len_lt",
+        "value": 15
+      },
+      "action": "reject",
+      "reason": "投诉正文不足 15 字，无法判断事由与诉求，退回补录。"
+    },
+    {
+      "id": "R002",
+      "name": "缺少明确诉求",
+      "stage": "precheck",
+      "when": {
+        "all": [
+          {
+            "op": "not_contains_any",
+            "field": "text",
+            "value_ref": "appeal_terms"
+          },
+          {
+            "op": "not_contains_any",
+            "field": "text",
+            "value": [
+              "要求",
+              "希望",
+              "请",
+              "投诉",
+              "诉求",
+              "申请"
+            ]
+          }
+        ]
+      },
+      "action": "route_human",
+      "reason": "未识别到明确诉求，转人工补全诉求后再分派。"
+    },
+    {
+      "id": "R003",
+      "name": "非金融业务工单",
+      "stage": "precheck",
+      "when": {
+        "all": [
+          {
+            "op": "contains_any",
+            "field": "text",
+            "value_ref": "non_finance_terms"
+          },
+          {
+            "op": "not_contains_any",
+            "field": "text",
+            "value_ref": "finance_terms"
+          }
+        ]
+      },
+      "action": "transfer",
+      "reason": "命中非金融域词且无金融业务词，转非金融投诉通道。"
+    },
+    {
+      "id": "R004",
+      "name": "暴力催收 / 人身安全",
+      "stage": "precheck",
+      "when": {
+        "op": "contains_any",
+        "field": "text",
+        "value": [
+          "暴力催收",
+          "恐吓",
+          "威胁",
+          "爆通讯录",
+          "打给家人",
+          "上门催收",
+          "骚扰家人",
+          "人身安全",
+          "自杀",
+          "极端行为"
+        ]
+      },
+      "action": "force_risk",
+      "action_value": 2,
+      "reason": "涉暴力催收或人身安全，按监管口径直接定为重大，并强制人工复核。"
+    },
+    {
+      "id": "R005",
+      "name": "监管升级 / 群体性投诉",
+      "stage": "precheck",
+      "when": {
+        "op": "contains_any",
+        "field": "text",
+        "value_ref": "sensitive_terms"
+      },
+      "action": "force_risk",
+      "action_value": 2,
+      "reason": "涉监管举报、媒体曝光或集体投诉，按重大口径上报且不得自动报送。"
+    },
+    {
+      "id": "R006",
+      "name": "大额资金争议",
+      "stage": "precheck",
+      "when": {
+        "op": "amount_gte",
+        "value": 500000
+      },
+      "action": "route_human",
+      "reason": "争议金额不低于 50 万元，强制人工复核。"
+    },
+    {
+      "id": "R007",
+      "name": "短期重复投诉",
+      "stage": "precheck",
+      "when": {
+        "op": "history_repeat_gte",
+        "value": 3
+      },
+      "action": "flag",
+      "action_value": "duplicate",
+      "reason": "同一客户 30 天内重复投诉达 3 次，标记合并处理并转人工。",
+      "also_route_human": true
+    },
+    {
+      "id": "R008",
+      "name": "诈骗 / 盗刷 / 信息泄露",
+      "stage": "precheck",
+      "when": {
+        "op": "contains_any",
+        "field": "text",
+        "value": [
+          "诈骗",
+          "被骗",
+          "盗刷",
+          "盗用",
+          "资金被盗",
+          "信息泄露",
+          "身份被冒用",
+          "冒名",
+          "伪造签名",
+          "木马",
+          "钓鱼链接"
+        ]
+      },
+      "action": "force_risk",
+      "action_value": 2,
+      "reason": "涉资金安全与个人信息，按重大风险处理。"
+    },
+    {
+      "id": "R009",
+      "name": "仅服务体验类诉求",
+      "stage": "precheck",
+      "when": {
+        "all": [
+          {
+            "op": "contains_any",
+            "field": "text",
+            "value": [
+              "服务态度",
+              "态度恶劣",
+              "排队",
+              "解释不清",
+              "无人回复",
+              "回访",
+              "流程繁琐",
+              "体验"
+            ]
+          },
+          {
+            "op": "not_contains_any",
+            "field": "text",
+            "value_ref": "money_loss_terms"
+          }
+        ]
+      },
+      "action": "flag",
+      "action_value": "service_improvement",
+      "reason": "无资金损失、仅服务体验问题，标记服务改进通道，仍按模型结果分派。"
+    },
+    {
+      "id": "R010",
+      "name": "特殊人群保护",
+      "stage": "precheck",
+      "when": {
+        "any": [
+          {
+            "op": "age_gte",
+            "value": 65
+          },
+          {
+            "op": "age_lte",
+            "value": 18
+          }
+        ]
+      },
+      "action": "route_human",
+      "reason": "涉及老年或未成年客户，转人工优先处理。"
+    }
+  ]
+}
